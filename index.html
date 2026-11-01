@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Focusflow Media Works | DIT &amp; Data Management</title>
+  <meta name="description" content="Focusflow Media Works provides on-set Digital Imaging Technician (DIT) services, data wrangling, on-set colour grading, proxy conversion and RAID storage for films, series and commercials.">
+  <meta name="theme-color" content="#070708">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070708'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23e8b35a' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23e8b35a'/%3E%3C/svg%3E">
+</head>
+<body>
+
+  <!-- ───────── Preloader ───────── -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <span class="loader-mark" data-field="shortName">Focusflow</span>
+      <span class="loader-tc" id="loader-tc">00:00:00:00</span>
+      <span class="loader-bar"><i id="loader-bar"></i></span>
+      <span class="loader-label">Loading media</span>
+    </div>
+  </div>
+
+  <!-- Custom cursor (fine pointers only) -->
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Scroll progress -->
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- ───────── Header ───────── -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Home">
+        <span class="brand-mark" aria-hidden="true"><i></i></span>
+        <span class="brand-text" data-field="name">Focusflow Media Works</span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Main">
+        <div class="nav-links">
+          <a href="#services" data-nav>Services</a>
+          <a href="#workflow" data-nav>Workflow</a>
+          <a href="#projects" data-nav>Projects</a>
+          <a href="#about" data-nav>About</a>
+          <a href="#contact" data-nav class="nav-contact">Contact</a>
+        </div>
+        <div class="nav-foot">
+          <a data-field="email" data-href="mailto" href="mailto:balajisankar28@gmail.com">balajisankar28@gmail.com</a>
+          <a data-field="phone" data-href="tel" href="tel:+919171129901">+91 91711 29901</a>
+        </div>
+      </nav>
+
+      <div class="header-right">
+        <a href="#contact" class="btn btn-sm magnetic"><span>Get a quote</span></a>
+        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ───────── Hero ───────── -->
+    <section class="hero" id="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-glow"></div>
+        <div class="hero-grid"></div>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow">
+            <span class="rec-dot"></span>
+            <span data-field="city">Chennai</span> · Digital Imaging · Data Management
+          </p>
+          <h1 class="hero-title" data-split>
+            Every frame you shoot,
+            <em>safe before you call wrap.</em>
+          </h1>
+          <p class="lead hero-lead">
+            <span data-field="name">Focusflow Media Works</span> runs the digital side of your shoot — from camera card
+            to colourist — so your cinematographer can focus on the image and your producer can sleep at night.
+          </p>
+          <div class="hero-cta">
+            <a href="#contact" class="btn magnetic"><span>Plan your shoot</span><i class="btn-arrow" aria-hidden="true">→</i></a>
+            <a href="#services" class="btn btn-ghost magnetic"><span>Explore services</span></a>
+          </div>
+        </div>
+
+        <!-- DIT monitor card -->
+        <div class="monitor-wrap">
+          <div class="monitor" id="monitor">
+            <div class="monitor-bar">
+              <span class="monitor-rec"><i></i>REC</span>
+              <span class="monitor-clip">A001_C004</span>
+              <span class="monitor-tc" id="timecode">00:00:00:00</span>
+            </div>
+            <div class="monitor-screen">
+              <canvas id="scope" aria-label="Animated luma waveform"></canvas>
+              <div class="monitor-ire" aria-hidden="true">
+                <span>100</span><span>75</span><span>50</span><span>25</span><span>0</span>
+              </div>
+              <span class="monitor-tag" aria-hidden="true">WFM · LUMA</span>
+            </div>
+            <dl class="monitor-meta">
+              <div><dt>FPS</dt><dd>24.000</dd></div>
+              <div><dt>ISO</dt><dd>800</dd></div>
+              <div><dt>WB</dt><dd>5600K</dd></div>
+              <div><dt>Shutter</dt><dd>180°</dd></div>
+              <div><dt>Codec</dt><dd>ARRIRAW</dd></div>
+              <div><dt>LUT</dt><dd>FF_709_v3</dd></div>
+            </dl>
+            <div class="monitor-foot">
+              <span class="ok"><i></i>xxHash64 verified</span>
+              <span>2 copies · RAID + HDD</span>
+            </div>
+          </div>
+          <div class="monitor-shadow" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="container">
+        <ul class="stats">
+          <li><strong data-field="stats.years" data-count>10+</strong><span>Years on set</span></li>
+          <li><strong data-field="stats.projects" data-count>100+</strong><span>Projects delivered</span></li>
+          <li><strong data-field="stats.terabytes" data-count>5 PB+</strong><span>Footage secured</span></li>
+          <li><strong data-count>0</strong><span>Frames lost</span></li>
+        </ul>
+      </div>
+
+      <a href="#services" class="scroll-hint" aria-label="Scroll to services">
+        <span></span>
+      </a>
+    </section>
+
+    <!-- ───────── Marquee ───────── -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>ARRIRAW</span><i></i><span>REDCODE R3D</span><i></i><span>X-OCN</span><i></i><span>BRAW</span><i></i>
+        <span>ProRes 4444 XQ</span><i></i><span>Cinema RAW Light</span><i></i><span>DaVinci Resolve</span><i></i>
+        <span>Avid Media Composer</span><i></i><span>Premiere Pro</span><i></i><span>Final Cut Pro</span><i></i>
+        <span>Silverstack</span><i></i><span>Livegrade</span><i></i><span>Diamant</span><i></i><span>Checksum verified</span><i></i>
+        <!-- duplicated for seamless loop -->
+        <span>ARRIRAW</span><i></i><span>REDCODE R3D</span><i></i><span>X-OCN</span><i></i><span>BRAW</span><i></i>
+        <span>ProRes 4444 XQ</span><i></i><span>Cinema RAW Light</span><i></i><span>DaVinci Resolve</span><i></i>
+        <span>Avid Media Composer</span><i></i><span>Premiere Pro</span><i></i><span>Final Cut Pro</span><i></i>
+        <span>Silverstack</span><i></i><span>Livegrade</span><i></i><span>Diamant</span><i></i><span>Checksum verified</span><i></i>
+      </div>
+    </div>
+
+    <!-- ───────── Services ───────── -->
+    <section class="section" id="services">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow"><span class="num">01</span> What we do</p>
+          <h2 data-split>End-to-end digital workflow for <em>film, series &amp; commercials.</em></h2>
+          <p class="section-sub">We build each workflow around the project's cameras, edit pipeline and budget — then run it, day after day, on set or near set.</p>
+        </header>
+
+        <div class="stack" id="stack">
+          <article class="stack-card" id="data-wrangling">
+            <div class="stack-body">
+              <span class="stack-num">01</span>
+              <h3>On-Set / Off-Set Data Wrangling</h3>
+              <p>Camera RAW offloaded from capture drives and SSDs to high-speed temporary storage, with checksum-verified copies made before any card is cleared.</p>
+              <ul class="ticks">
+                <li>Camera RAW from capture drives &amp; SSDs</li>
+                <li>High-speed SSD temporary storage</li>
+                <li>Checksum verification &amp; daily reports</li>
+              </ul>
+            </div>
+            <div class="stack-visual" aria-hidden="true">
+              <svg viewBox="0 0 320 240" class="vis vis-data">
+                <rect class="card-a" x="36" y="60" width="80" height="120" rx="10"/>
+                <rect class="card-b" x="204" y="60" width="80" height="120" rx="10"/>
+                <path class="flow-line" d="M116 120 H204"/>
+                <circle class="packet" r="5" cx="116" cy="120"/>
+                <circle class="packet p2" r="5" cx="116" cy="120"/>
+                <path class="tick-mark" d="M232 118 l8 8 l16 -18"/>
+                <text x="76" y="200" class="lbl">CARD</text>
+                <text x="244" y="200" class="lbl">RAID</text>
+              </svg>
+            </div>
+          </article>
+
+          <article class="stack-card" id="color-grading">
+            <div class="stack-body">
+              <span class="stack-num">02</span>
+              <h3>On-Set / Near-Set Colour Grading</h3>
+              <p>Live grading off the camera feed, so the director and cinematographer see the intended look while they shoot — and that look travels all the way to the final grade.</p>
+              <ul class="ticks">
+                <li>Live feed &amp; live grade on calibrated monitors</li>
+                <li>Looks / LUTs embedded in offline XML / EDL</li>
+                <li>LUT &amp; look files handed to the final colourist</li>
+              </ul>
+            </div>
+            <div class="stack-visual" aria-hidden="true">
+              <svg viewBox="0 0 320 240" class="vis vis-color">
+                <circle class="ring" cx="160" cy="120" r="78"/>
+                <circle class="ring r2" cx="160" cy="120" r="52"/>
+                <circle class="ring r3" cx="160" cy="120" r="26"/>
+                <line class="axis" x1="160" y1="30" x2="160" y2="210"/>
+                <line class="axis" x1="70" y1="120" x2="250" y2="120"/>
+                <circle class="blob b1" cx="184" cy="98" r="18"/>
+                <circle class="blob b2" cx="142" cy="140" r="14"/>
+                <circle class="blob b3" cx="165" cy="118" r="9"/>
+                <text x="160" y="226" class="lbl" text-anchor="middle">VECTORSCOPE</text>
+              </svg>
+            </div>
+          </article>
+
+          <article class="stack-card" id="proxy-conversion">
+            <div class="stack-body">
+              <span class="stack-num">03</span>
+              <h3>Speedy Offline Proxy Conversion</h3>
+              <p>Edit-ready proxies rendered overnight in the format your editor works in, so the cut can begin the day after the shoot.</p>
+              <ul class="ticks">
+                <li>Offline / proxy files for Avid, Premiere, FCP &amp; Resolve</li>
+                <li>Backups prepared for the edit team</li>
+                <li>Delivery on portable transfer HDDs</li>
+              </ul>
+            </div>
+            <div class="stack-visual" aria-hidden="true">
+              <svg viewBox="0 0 320 240" class="vis vis-proxy">
+                <rect class="frame" x="40" y="50" width="240" height="135" rx="10"/>
+                <rect class="bar" x="56" y="86" width="208" height="10" rx="5"/>
+                <rect class="bar b2" x="56" y="110" width="208" height="10" rx="5"/>
+                <rect class="bar b3" x="56" y="134" width="208" height="10" rx="5"/>
+                <rect class="bar b4" x="56" y="158" width="208" height="10" rx="5"/>
+                <text x="160" y="216" class="lbl" text-anchor="middle">RENDER QUEUE</text>
+              </svg>
+            </div>
+          </article>
+
+          <article class="stack-card" id="storage-solutions">
+            <div class="stack-body">
+              <span class="stack-num">04</span>
+              <h3>HDD &amp; RAID Storage Solutions</h3>
+              <p>Redundant storage sized to your shoot — multiple HDD backups plus RAID arrays — so every day's footage exists in more than one place before it leaves set.</p>
+              <ul class="ticks">
+                <li>HDD storage backups</li>
+                <li>RAID storage backups</li>
+                <li>Storage planning &amp; budgeting per project</li>
+              </ul>
+            </div>
+            <div class="stack-visual" aria-hidden="true">
+              <svg viewBox="0 0 320 240" class="vis vis-raid">
+                <rect class="drive d1" x="70" y="44" width="180" height="36" rx="8"/>
+                <rect class="drive d2" x="70" y="92" width="180" height="36" rx="8"/>
+                <rect class="drive d3" x="70" y="140" width="180" height="36" rx="8"/>
+                <circle class="led l1" cx="228" cy="62" r="4"/>
+                <circle class="led l2" cx="228" cy="110" r="4"/>
+                <circle class="led l3" cx="228" cy="158" r="4"/>
+                <text x="160" y="210" class="lbl" text-anchor="middle">RAID 6 · 3× MIRROR</text>
+              </svg>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── Workflow ───────── -->
+    <section class="section section-alt" id="workflow">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow"><span class="num">02</span> How it flows</p>
+          <h2 data-split>From camera card <em>to final grade.</em></h2>
+          <p class="section-sub">Three pipelines run in parallel every shoot day. Pick one to see the steps.</p>
+        </header>
+
+        <div class="tabs" role="tablist" aria-label="Workflow pipelines">
+          <span class="tab-indicator" aria-hidden="true"></span>
+          <button role="tab" aria-selected="true" aria-controls="flow-data" id="tab-data">Data</button>
+          <button role="tab" aria-selected="false" aria-controls="flow-color" id="tab-color" tabindex="-1">Colour</button>
+          <button role="tab" aria-selected="false" aria-controls="flow-edit" id="tab-edit" tabindex="-1">Edit</button>
+        </div>
+
+        <div class="flows">
+          <ol class="flow" id="flow-data" role="tabpanel" aria-labelledby="tab-data">
+            <li><span>Camera RAW</span><small>ARRI, RED, Sony, Canon, Panasonic, Blackmagic</small></li>
+            <li><span>Capture drives / SSDs</span><small>Cards offloaded as soon as they come off the camera</small></li>
+            <li><span>High-speed SSD temp storage</span><small>Fast working copy on set</small></li>
+            <li><span>HDD &amp; RAID backup</span><small>Checksum-verified redundant copies</small></li>
+            <li><span>Producer delivery</span><small>Archive drives &amp; data reports</small></li>
+          </ol>
+
+          <ol class="flow" id="flow-color" role="tabpanel" aria-labelledby="tab-color" hidden>
+            <li><span>Live feed</span><small>Signal from the camera to the DIT cart</small></li>
+            <li><span>Live grade</span><small>Look built with the DOP during the take</small></li>
+            <li><span>Offline XML / EDL</span><small>Looks &amp; LUTs travel with the edit</small></li>
+            <li><span>LUT / look files</span><small>Exported for the post house</small></li>
+            <li><span>Final grade</span><small>Colourist starts from the approved look</small></li>
+          </ol>
+
+          <ol class="flow" id="flow-edit" role="tabpanel" aria-labelledby="tab-edit" hidden>
+            <li><span>Verified RAW</span><small>Only checked media is transcoded</small></li>
+            <li><span>Proxy conversion</span><small>Fast overnight renders</small></li>
+            <li><span>Backup for edit</span><small>Separate copy for the edit team</small></li>
+            <li><span>Transfer HDDs</span><small>Portable drives to the edit suite</small></li>
+            <li><span>Cut begins</span><small>Editors at work the next morning</small></li>
+          </ol>
+        </div>
+
+        <div class="compat">
+          <div>
+            <h3>Cameras we handle</h3>
+            <ul class="chips">
+              <li>ARRI</li><li>RED</li><li>Sony</li><li>Canon</li><li>Panasonic</li><li>Blackmagic</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Edit &amp; grading platforms</h3>
+            <ul class="chips">
+              <li>Avid Media Composer</li><li>Adobe Premiere Pro</li><li>Final Cut Pro</li><li>DaVinci Resolve</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── Projects ───────── -->
+    <section class="section" id="projects">
+      <div class="container">
+        <header class="section-head row">
+          <div>
+            <p class="eyebrow"><span class="num">03</span> Recent projects</p>
+            <h2 data-split>Work we've <em>kept safe.</em></h2>
+          </div>
+          <a href="#contact" class="link-arrow">Work with us <i>→</i></a>
+        </header>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- Filled from js/site-config.js -->
+        </div>
+
+        <div class="formats">
+          <p class="eyebrow">Beyond feature films</p>
+          <ul class="chips chips-lg">
+            <li>Web series</li><li>Commercials</li><li>Stand-up specials</li><li>Music videos</li>
+            <li>Telefilms</li><li>Short films</li><li>YouTube content</li>
+          </ul>
+        </div>
+
+        <div class="formats clients">
+          <p class="eyebrow">Studios &amp; platforms we've worked with</p>
+          <ul class="chips chips-lg" id="clients">
+            <!-- Filled from js/site-config.js -->
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── About ───────── -->
+    <section class="section section-alt" id="about">
+      <div class="container about">
+        <div class="about-head">
+          <p class="eyebrow"><span class="num">04</span> Our story</p>
+          <h2 data-split>Built by people who've <em>lived on set.</em></h2>
+        </div>
+        <div class="about-body">
+          <p class="fill-text" data-fill>
+            <span data-field="name">Focusflow Media Works</span> is led by
+            <span data-field="founder">Balaji Sankar</span>, a Digital Imaging Technician with more than
+            a decade on film and series sets. He began in the Film Restoration department at LV Prasad,
+            and has worked as a DIT since 2014.
+          </p>
+          <p>
+            Since then he has worked alongside leading cinematographers, editors, directors and
+            post-production teams on feature films, television, web series and ad films. He works across ARRI,
+            RED, Sony and Blackmagic cameras, with DaVinci Resolve, Livegrade, Silverstack, Diamant and
+            Adobe Premiere, covering everything from multi-camera setups and data wrangling to custom LUTs and
+            on-set colour grading.
+          </p>
+          <p>
+            Because we grade on set or near set, the whole crew can see the film's intended look while
+            it's being shot. And whether it's a studio floor or a remote outdoor location, every day's
+            footage is backed up, verified and ready for the edit.
+          </p>
+          <figure class="founder">
+            <blockquote>“Hard work, dedication and attention to detail.”</blockquote>
+            <figcaption><strong data-field="founder">Balaji Sankar</strong><span data-field="founderRole">Founder · Digital Imaging Technician</span></figcaption>
+          </figure>
+          <ul class="pillars">
+            <li><strong>Safe</strong><span>Redundant, verified copies of every take</span></li>
+            <li><strong>Fast</strong><span>Proxies ready for the edit by morning</span></li>
+            <li><strong>Creative</strong><span>The look is locked in while you shoot</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── Quote band ───────── -->
+    <section class="quote-band">
+      <div class="container">
+        <blockquote data-split>
+          “Your footage is irreplaceable. <em>Protecting it is the whole job.</em>”
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ───────── Contact ───────── -->
+    <section class="section contact-section" id="contact">
+      <div class="container contact">
+        <div class="contact-info">
+          <p class="eyebrow"><span class="num">05</span> Reach out</p>
+          <h2 data-split>Planning, budgeting or <em>about to roll?</em></h2>
+          <p class="section-sub">Send us your shoot details or questions and we'll get back to you quickly with a workflow and a quote.</p>
+
+          <dl class="contact-list">
+            <div><dt>Email</dt><dd><a data-field="email" data-href="mailto" href="mailto:balajisankar28@gmail.com">balajisankar28@gmail.com</a></dd></div>
+            <div><dt>Mobile</dt><dd><a data-field="phone" data-href="tel" href="tel:+919171129901">+91 91711 29901</a></dd></div>
+            <div data-optional="landline"><dt>Landline</dt><dd><a data-field="landline" data-href="tel" href="tel:04400000000">044 - 0000 0000</a></dd></div>
+            <div data-optional="address"><dt>Studio</dt><dd data-field="address" data-html>Plot No. 00, 1st Floor, Street Name, Area,<br>City - 600 000</dd></div>
+          </dl>
+
+          <ul class="social" id="social" aria-label="Social links"></ul>
+        </div>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="field">
+            <input id="f-name" name="name" type="text" autocomplete="name" placeholder=" " required>
+            <label for="f-name">Name</label>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <input id="f-email" name="email" type="email" autocomplete="email" placeholder=" " required>
+              <label for="f-email">Email</label>
+            </div>
+            <div class="field">
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder=" ">
+              <label for="f-phone">Phone</label>
+            </div>
+          </div>
+          <div class="field field-select">
+            <select id="f-type" name="type">
+              <option>Feature film</option>
+              <option>Web series</option>
+              <option>Commercial</option>
+              <option>Music video</option>
+              <option>Short film</option>
+              <option>Other</option>
+            </select>
+            <label for="f-type">Project type</label>
+          </div>
+          <div class="field">
+            <textarea id="f-message" name="message" rows="5" placeholder=" " required></textarea>
+            <label for="f-message">Shoot dates, cameras, number of days, services needed…</label>
+          </div>
+          <button type="submit" class="btn btn-block magnetic"><span>Send enquiry</span><i class="btn-arrow" aria-hidden="true">→</i></button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ───────── Footer ───────── -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="#top" class="brand">
+          <span class="brand-mark" aria-hidden="true"><i></i></span>
+          <span class="brand-text" data-field="name">Focusflow Media Works</span>
+        </a>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="#services">Services</a>
+          <a href="#workflow">Workflow</a>
+          <a href="#projects">Projects</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <a href="#top" class="link-arrow">Back to top <i>↑</i></a>
+      </div>
+      <div class="footer-word" aria-hidden="true" data-field="shortName">Focusflow</div>
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> <span data-field="name">Focusflow Media Works</span>. All rights reserved.</p>
+        <p data-field="tagline">Digital Imaging &amp; Data Management</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/site-config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
